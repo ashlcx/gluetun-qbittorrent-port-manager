@@ -62,7 +62,7 @@ BASE_URL = f"{HTTP_S}://{QBT_SERVER}:{QBT_PORT}"
 
 stop_event = threading.Event()
 def _handle_stop(sig, frame):
-    print(f"Received signal {sig}, shutting down…", flush=True)
+    print(f"Received signal {sig}, shutting down...", flush=True)
     stop_event.set()
 
 for sig in ("SIGTERM", "SIGINT"):
@@ -87,7 +87,7 @@ def read_changed_port(path: str,
         stat = os.stat(path)
         mtime = stat.st_mtime
     except FileNotFoundError:
-        print(f"couldn't find file {path}")
+        print(f"couldn't find file {path}, trying again...")
         return last_mtime, None
 
     if last_mtime != mtime or last_port is None:
@@ -125,7 +125,7 @@ class QbtClient:
             if r and r.status_code == 200:
                 print("qBittorrent WebUI is ready (authenticated).")
                 return
-            print("waiting for qBittorrent WebUI…")
+            print("waiting for qBittorrent WebUI...")
             if cancel and cancel.wait(interval):
                 raise SystemExit(0)
 
@@ -192,9 +192,9 @@ class QbtClient:
 # --- Sync logic --------------------------------------------------------------
 
 def sync_port(client: QbtClient, new_port: int, cancel: threading.Event) -> bool:
-    print(f"syncing port {new_port} to qBittorrent…")
+    print(f"syncing port {new_port} to qBittorrent...")
     if not client.set_listen_port(new_port):
-        print(f"set failed. retrying in {SYNC_RETRY_DELAY} seconds…")
+        print(f"set failed. retrying in {SYNC_RETRY_DELAY} seconds...")
         if wait_cancelable(SYNC_RETRY_DELAY, cancel):
             raise SystemExit(0)
         return False
@@ -207,7 +207,7 @@ def sync_port(client: QbtClient, new_port: int, cancel: threading.Event) -> bool
         if wait_cancelable(VERIFY_INTERVAL, cancel):
             raise SystemExit(0)
 
-    print(f"set appeared to succeed, but verification failed. retrying in {SYNC_RETRY_DELAY} seconds…")
+    print(f"set appeared to succeed, but verification failed. retrying in {SYNC_RETRY_DELAY} seconds...")
     if wait_cancelable(SYNC_RETRY_DELAY, cancel):
         raise SystemExit(0)
     return False
@@ -233,7 +233,7 @@ def main():
         last_mtime, candidate = read_changed_port(PORT_FILE, last_mtime, last_port)
 
         if candidate is not None and candidate != last_port:
-            print(f"gluetun port changed: {candidate}")
+            print(f"gluetun provided forwarded port: {candidate}")
             while not stop_event.is_set():
                 if sync_port(client, candidate, stop_event):
                     last_port = candidate
