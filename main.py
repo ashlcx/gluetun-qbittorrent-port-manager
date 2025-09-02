@@ -37,7 +37,7 @@ def choice(value: str, options: list[str]) -> str:
         return value
     raise SystemExit(f"invalid choice: {value}, expected one of: {options}")
 
-PORT_FILE = getenv("PORT_FILE")
+PORT_FILE = getenv("PORT_FILE", "/tmp/gluetun/forwarded_port")
 
 QBT_SERVER = getenv("QBITTORRENT_SERVER", "localhost")
 QBT_PORT = to_int(getenv("QBITTORRENT_PORT", "8080"))
@@ -47,11 +47,11 @@ HTTP_S = choice(getenv("QBITTORRENT_HTTP_SCHEME", "http"), ["http", "https"])
 QBT_VERIFY_TLS = to_bool(getenv("QBITTORRENT_VERIFY_TLS", "true"))
 
 REQUEST_TIMEOUT = to_float(getenv("REQUEST_TIMEOUT", "5.0"))
-READY_INTERVAL = to_float(getenv("READY_INTERVAL", "1"))
+READY_INTERVAL = to_float(getenv("READY_INTERVAL", "1.0"))
 VERIFY_RETRIES = to_int(getenv("VERIFY_RETRIES", "5"))
-VERIFY_INTERVAL = to_float(getenv("VERIFY_INTERVAL", "1"))
-SYNC_RETRY_DELAY = to_float(getenv("SYNC_RETRY_DELAY", "10"))
-FILE_CHECK_DELAY = to_float(getenv("FILE_CHECK_DELAY", "5"))
+VERIFY_INTERVAL = to_float(getenv("VERIFY_INTERVAL", "1.0"))
+SYNC_RETRY_DELAY = to_float(getenv("SYNC_RETRY_DELAY", "10.0"))
+FILE_CHECK_DELAY = to_float(getenv("FILE_CHECK_DELAY", "5.0"))
 
 ONESHOT = to_bool(getenv("ONESHOT", "false"))
 
