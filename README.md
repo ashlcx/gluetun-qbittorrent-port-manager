@@ -63,7 +63,6 @@ services:
     environment:
       - WEBUI_PORT=8080
     volumes:
-      - gluetun-data:/tmp/gluetun
       - /storage/qbittorrent/config:/config
       - /var/lib/qbittorrent:/downloads
 
