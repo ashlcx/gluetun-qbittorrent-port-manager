@@ -1,14 +1,11 @@
-FROM python:3.13.7-slim-trixie
-
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && \
-  rm -rf /var/lib/apt/lists/*
+FROM python:3.15.2-slim-trixie
 
 WORKDIR /app
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
+COPY main.py .
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
