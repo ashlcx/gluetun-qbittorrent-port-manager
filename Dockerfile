@@ -1,9 +1,10 @@
-FROM python:3.15.2-slim-trixie
+FROM python:3.15.2-alpine
 
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# pip is build-time only; its vendored libs (urllib3, msgpack) carry their own CVEs
+RUN pip install --no-cache-dir -r requirements.txt && pip uninstall -y pip setuptools
 
 COPY main.py .
 
